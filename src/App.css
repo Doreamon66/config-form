@@ -1,0 +1,396 @@
+/* ========== 页面布局 ========== */
+.config-page {
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 16px 16px 60px;
+}
+
+/* ========== 工具栏 ========== */
+.toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  margin-bottom: 16px;
+  background: #fff;
+  border: 1px solid #e8e8e8;
+  border-radius: 6px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.toolbar-divider {
+  width: 1px;
+  height: 20px;
+  background: #e0e0e0;
+  margin: 0 4px;
+}
+
+.toolbar-spacer {
+  flex: 1;
+}
+
+.template-name-input {
+  font-weight: 600 !important;
+}
+
+.auto-save-tip {
+  font-size: 12px;
+  color: #52c41a;
+  white-space: nowrap;
+}
+
+/* ========== 页面标题 ========== */
+.page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 16px;
+  margin-bottom: 16px;
+  background: #fff;
+  border: 1px solid #e8e8e8;
+  border-radius: 6px;
+}
+
+.page-header h1 {
+  font-size: 18px;
+  font-weight: 600;
+  color: #1677ff;
+  margin: 0;
+}
+
+.page-header .required-tag {
+  color: #ff4d4f;
+  font-size: 14px;
+}
+
+/* ========== 区块卡片 ========== */
+.section-card {
+  background: #fff;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  padding: 16px 20px;
+  margin-bottom: 16px;
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 10px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.section-title-row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.section-number {
+  font-size: 16px;
+  font-weight: 700;
+  color: #333;
+}
+
+.section-title-text {
+  font-weight: 600;
+  color: #333;
+}
+
+.section-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  flex-shrink: 0;
+}
+
+.section-add-field {
+  margin-top: 12px;
+}
+
+/* ========== 字段行 ========== */
+.field-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  margin-bottom: 6px;
+  border-radius: 6px;
+  transition: background 0.15s;
+  flex-wrap: wrap;
+}
+
+.field-row-editable {
+  border: 1px solid transparent;
+}
+
+.field-row-editable:hover {
+  background: #f6f9ff;
+  border-color: #d6e4ff;
+}
+
+.field-row-left {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  flex-shrink: 0;
+}
+
+.field-label {
+  color: #333;
+  font-weight: 500;
+}
+
+.required-star {
+  color: #ff4d4f;
+  margin-left: 1px;
+  margin-right: 1px;
+  font-weight: 700;
+}
+
+.label-colon {
+  margin-right: 6px;
+  color: #333;
+}
+
+.field-row-middle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+  min-width: 0;
+}
+
+.field-hint {
+  font-size: 12px;
+  color: #999;
+  white-space: nowrap;
+}
+
+.field-row-actions {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  flex-shrink: 0;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+
+.field-row-editable:hover .field-row-actions {
+  opacity: 1;
+}
+
+/* ========== 分组字段 ========== */
+.group-field {
+  border: 1px dashed #c0c0c0;
+  border-radius: 6px;
+  padding: 12px 14px;
+  margin-bottom: 8px;
+  background: #fafbfc;
+}
+
+.group-field-editable:hover {
+  border-color: #91caff;
+}
+
+.group-field-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.group-field-header .field-row-actions {
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+
+.group-field-editable:hover > .group-field-header .field-row-actions {
+  opacity: 1;
+}
+
+.add-circle-indicator {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border: 1px solid #d9d9d9;
+  border-radius: 50%;
+  font-size: 12px;
+  color: #666;
+  margin: 0 4px;
+  line-height: 1;
+}
+
+.group-max-hint {
+  font-size: 12px;
+  color: #999;
+}
+
+.group-children {
+  padding-left: 10px;
+}
+
+.group-children > .group-field {
+  margin-top: 8px;
+}
+
+/* ========== 可编辑文字 ========== */
+.editable-text {
+  cursor: pointer;
+  border-bottom: 1px dashed transparent;
+  transition: border-color 0.15s;
+  position: relative;
+}
+
+.editable-text:hover {
+  border-bottom-color: #1677ff;
+}
+
+.editable-text .edit-icon {
+  font-size: 11px;
+  color: #1677ff;
+  margin-left: 4px;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+
+.editable-text:hover .edit-icon {
+  opacity: 1;
+}
+
+/* ========== 可交互开关 ========== */
+.field-switch {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  width: 44px;
+  height: 24px;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.field-switch-input {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.field-switch-track {
+  position: absolute;
+  inset: 0;
+  background: #e4e4e4;
+  border-radius: 12px;
+  transition: background 0.2s;
+}
+
+.field-switch-track::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 20px;
+  height: 20px;
+  background: #fff;
+  border-radius: 50%;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+  transition: transform 0.2s;
+}
+
+.field-switch-input:checked + .field-switch-track {
+  background: #1677ff;
+}
+
+.field-switch-input:checked + .field-switch-track::after {
+  transform: translateX(20px);
+}
+
+/* ========== 添加区块按钮 ========== */
+.add-section-bar {
+  margin-top: 8px;
+  margin-bottom: 24px;
+}
+
+/* ================================================================
+   模板列表页
+   ================================================================ */
+.template-list-page {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 32px 20px 60px;
+}
+
+.template-list-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 28px;
+}
+
+.template-list-header h1 {
+  font-size: 24px;
+  font-weight: 700;
+  color: #222;
+  margin: 0;
+}
+
+.template-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 16px;
+}
+
+.template-card {
+  border-radius: 10px;
+  overflow: hidden;
+  transition: box-shadow 0.2s;
+}
+
+.template-card:hover {
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+}
+
+.template-card .ant-card-body {
+  padding: 16px 20px 12px;
+}
+
+.template-card-body {
+  margin-bottom: 12px;
+}
+
+.template-card-title {
+  font-size: 17px;
+  font-weight: 600;
+  color: #222;
+  margin-bottom: 10px;
+  line-height: 1.4;
+}
+
+.template-card-meta {
+  margin-bottom: 8px;
+}
+
+.template-card-time {
+  font-size: 12px;
+  color: #aaa;
+}
+
+.template-card-actions {
+  display: flex;
+  gap: 4px;
+  border-top: 1px solid #f0f0f0;
+  padding-top: 10px;
+}
+
+.storage-tip {
+  text-align: center;
+  margin-top: 40px;
+  font-size: 13px;
+  color: #bbb;
+}

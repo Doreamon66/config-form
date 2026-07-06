@@ -1,0 +1,311 @@
+/* ===================== 备考专区配置页 ===================== */
+.exam-config-page {
+  min-height: 100vh;
+  background: #fff;
+  padding-bottom: 64px;
+}
+
+/* ---- Header ---- */
+.ec-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 24px;
+  background: #fff;
+  border-bottom: 1px solid #dee0e3;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.ec-header-left {
+  font-size: 14px;
+  font-weight: 500;
+  color: #1f2329;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.ec-header-right {
+  font-size: 14px;
+  color: #3370ff;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+/* ---- Body ---- */
+.ec-body {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* ---- Section ---- */
+.ec-section {
+  border-bottom: 1px solid #dee0e3;
+  padding: 20px 0;
+}
+.ec-section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  user-select: none;
+  padding: 2px 0;
+}
+.ec-section-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: #1f2329;
+}
+.ec-section-collapse {
+  color: #8f959e;
+  font-size: 14px;
+  transition: transform 0.2s;
+}
+.ec-section-body {
+  margin-top: 16px;
+}
+
+/* ---- Field Label ---- */
+.ec-label {
+  font-size: 14px;
+  color: #1f2329;
+  margin-bottom: 8px;
+  line-height: 22px;
+}
+.ec-label-required::before {
+  content: '* ';
+  color: #f54a45;
+  font-weight: 600;
+}
+
+/* ---- Grid ---- */
+.ec-grid-3 {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 16px;
+}
+
+/* ---- Dynamic Group ---- */
+.ec-group-container {
+  border: 1px solid #dee0e3;
+  border-radius: 4px;
+  overflow: hidden;
+}
+.ec-group-item {
+  border-bottom: 1px solid #f0f0f0;
+}
+.ec-group-item:last-child {
+  border-bottom: none;
+}
+.ec-group-item-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px;
+  cursor: pointer;
+  user-select: none;
+}
+.ec-group-item-title {
+  font-size: 14px;
+  color: #1f2329;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.ec-group-item-body {
+  padding: 4px 16px 16px;
+  border-top: 1px solid #f0f0f0;
+}
+.ec-group-actions {
+  display: flex;
+  gap: 2px;
+}
+.ec-group-actions .ant-btn {
+  color: #c9cdd4;
+}
+.ec-group-actions .ant-btn:hover {
+  color: #3370ff;
+}
+.ec-group-add-bar {
+  background: #f0f7ff;
+  text-align: center;
+  padding: 10px;
+  color: #3370ff;
+  cursor: pointer;
+  font-size: 13px;
+  transition: background 0.15s;
+}
+.ec-group-add-bar:hover {
+  background: #ddeaff;
+}
+
+/* ---- Dynamic Table ---- */
+.ec-table {
+  border: 1px solid #dee0e3;
+  border-radius: 4px;
+  overflow: hidden;
+}
+.ec-table-header {
+  display: flex;
+  background: #f2f3f5;
+  padding: 10px 12px;
+  font-size: 13px;
+  color: #86909c;
+  font-weight: 500;
+}
+.ec-table-row {
+  display: flex;
+  padding: 10px 12px;
+  align-items: flex-start;
+  border-top: 1px solid #f0f0f0;
+}
+.ec-table-cell {
+  flex: 1;
+  padding: 0 6px;
+}
+.ec-table-cell .ant-input,
+.ec-table-cell .ant-select-selector {
+  background: #f5f7fa !important;
+}
+.ec-table-actions-header {
+  width: 120px;
+  flex-shrink: 0;
+  text-align: center;
+}
+.ec-table-add-bar {
+  background: #f0f7ff;
+  text-align: center;
+  padding: 10px;
+  color: #3370ff;
+  cursor: pointer;
+  font-size: 13px;
+  transition: background 0.15s;
+}
+.ec-table-add-bar:hover {
+  background: #ddeaff;
+}
+.ec-table-toolbar {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 12px;
+  padding: 4px 0;
+  margin-bottom: 6px;
+}
+
+/* ---- Row Actions ---- */
+.ec-row-actions {
+  width: 120px;
+  flex-shrink: 0;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+}
+.ec-row-actions .ant-btn {
+  color: #c9cdd4;
+}
+.ec-row-actions .ant-btn:hover {
+  color: #3370ff;
+}
+
+/* ---- Links & Buttons ---- */
+.ec-link {
+  color: #3370ff;
+  font-size: 13px;
+  cursor: pointer;
+}
+.ec-link:hover {
+  text-decoration: underline;
+}
+.ec-upload-btn {
+  background: #3370ff !important;
+  color: #fff !important;
+  border: none !important;
+  border-radius: 4px !important;
+  font-size: 13px !important;
+}
+.ec-upload-btn:hover {
+  background: #4e83ff !important;
+}
+
+/* ---- Hints ---- */
+.ec-hint {
+  color: #3370ff;
+  font-size: 12px;
+  margin-top: 4px;
+}
+.ec-hint-gray {
+  color: #86909c;
+  font-size: 12px;
+  margin-top: 4px;
+}
+
+/* ---- Image Preview ---- */
+.ec-img-preview {
+  border: 1px solid #dee0e3;
+  border-radius: 4px;
+  padding: 16px;
+}
+
+/* ---- Hotzone Button ---- */
+.ec-hotzone-btn {
+  background: #3370ff !important;
+  color: #fff !important;
+  border: none !important;
+  height: 40px !important;
+  font-size: 14px !important;
+  border-radius: 4px !important;
+}
+.ec-hotzone-btn:hover {
+  background: #4e83ff !important;
+}
+
+/* ---- Save Bar ---- */
+.ec-save-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: #fff;
+  border-top: 1px solid #dee0e3;
+  padding: 12px 24px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  z-index: 100;
+}
+
+/* ---- Upload in table ---- */
+.ec-table-cell .ant-upload-picture-card-wrapper {
+  display: inline-block;
+}
+.ec-table-cell .ant-upload.ant-upload-select-picture-card {
+  width: 40px;
+  height: 40px;
+  margin: 0;
+}
+
+/* ---- Override antd form ---- */
+.exam-config-page .ant-form-item {
+  margin-bottom: 0;
+}
+
+/* ---- Upload Field ---- */
+.ec-upload-field {
+  display: flex;
+  align-items: center;
+  border: 1px solid #dee0e3;
+  border-radius: 8px;
+  padding: 16px 20px;
+}
+.ec-upload-field-summary {
+  flex: 1;
+  font-size: 14px;
+  color: #1f2329;
+}
+.ec-upload-field-actions {
+  display: flex;
+  gap: 12px;
+}

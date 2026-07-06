@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>支付异常问题逻辑梳理</title>
+    <style>
+        :root {
+            --success-color: #e6f4ea;
+            --success-text: #13ce66;
+            --error-color: #fef0f0;
+            --error-text: #ff4d4f;
+            --warning-color: #fdf6ec;
+            --warning-text: #f56c6c;
+            --history-color: #f4f4f5;
+            --history-text: #909399;
+            --border-color: #ebeef5;
+            --bg-color: #f5f7fa;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background-color: var(--bg-color);
+            margin: 0;
+            padding: 40px 20px;
+            color: #303133;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+
+        h1 {
+            text-align: center;
+            color: #303133;
+            margin-bottom: 40px;
+        }
+
+        .section-title {
+            font-size: 20px;
+            font-weight: 600;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            padding-left: 10px;
+            border-left: 5px solid #409eff;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 30px;
+            background: #fff;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+        }
+
+        th, td {
+            border: 1px solid var(--border-color);
+            padding: 16px;
+            text-align: center;
+        }
+
+        th {
+            background-color: #f8f9fa;
+            color: #606266;
+            font-weight: 600;
+        }
+
+        .row-header {
+            background-color: #fafafa;
+            font-weight: bold;
+        }
+
+        /* 状态样式 */
+        .status {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 500;
+            width: 80px;
+        }
+
+        .status.ok {
+            background-color: var(--success-color);
+            color: var(--success-text);
+        }
+
+        .status.fail {
+            background-color: var(--error-color);
+            color: var(--error-text);
+            animation: pulse 2s infinite;
+        }
+
+        .status.history {
+            background-color: var(--history-color);
+            color: var(--history-text);
+        }
+
+        .status.unknown {
+            background-color: #fff;
+            color: #ccc;
+            border: 1px dashed #ccc;
+        }
+
+        /* 异常变化的高亮动画 */
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(255, 77, 79, 0.4); }
+            70% { box-shadow: 0 0 0 6px rgba(255, 77, 79, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(255, 77, 79, 0); }
+        }
+
+        .alert-box {
+            background-color: #ecf5ff;
+            border: 1px solid #b3d8ff;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 30px;
+        }
+
+        .alert-box h3 {
+            color: #409eff;
+            margin-top: 0;
+        }
+
+        .alert-box ul {
+            margin-bottom: 0;
+            line-height: 1.8;
+            color: #606266;
+        }
+
+        .highlight-text {
+            color: var(--error-text);
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>支付异常问题逻辑梳理</h1>
+
+        <div class="section-title">👤 151 账号（表现稳定，不受推送影响）</div>
+        <table>
+            <thead>
+                <tr>
+                    <th width="20%">时间节点与环境</th>
+                    <th width="20%">操作系统</th>
+                    <th width="20%">支付宝小程序</th>
+                    <th width="20%">端内支付</th>
+                    <th width="20%">微信支付</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td rowspan="2" class="row-header">推送正式前后<br/>(灰度环境 + 正式环境)</td>
+                    <td>安卓 (Android)</td>
+                    <td><span class="status ok">✅ 正常</span></td>
+                    <td><span class="status ok">✅ 正常</span></td>
+                    <td><span class="status ok">✅ 正常</span></td>
+                </tr>
+                <tr>
+                    <td>苹果 (iOS)</td>
+                    <td><span class="status fail">❌ 失败</span></td>
+                    <td><span class="status ok">✅ 正常</span></td>
+                    <td><span class="status history">⚠️ 失败(历史)</span></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="section-title">👥 其他 3 个账号（受推送影响，出现突变）</div>
+        <table>
+            <thead>
+                <tr>
+                    <th width="20%">时间节点与环境</th>
+                    <th width="20%">操作系统</th>
+                    <th width="20%">支付宝小程序</th>
+                    <th width="20%">端内支付</th>
+                    <th width="20%">微信支付</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td rowspan="2" class="row-header"><strong>推送正式 前</strong><br/>(仅灰度环境)</td>
+                    <td>安卓 (Android)</td>
+                    <td><span class="status ok">✅ 正常</span></td>
+                    <td><span class="status ok">✅ 正常</span></td>
+                    <td><span class="status ok">✅ 正常</span></td>
+                </tr>
+                <tr>
+                    <td>苹果 (iOS)</td>
+                    <td><span class="status ok">✅ 正常</span></td>
+                    <td><span class="status ok">✅ 正常</span></td>
+                    <td><span class="status ok">✅ 正常</span></td>
+                </tr>
+                <tr>
+                    <td rowspan="2" class="row-header" style="background-color: #fff0f0;"><strong>推送正式 后</strong><br/>(灰度环境 + 正式环境)</td>
+                    <td>安卓 (Android)</td>
+                    <td><span class="status fail">❌ 变失败</span></td>
+                    <td><span class="status ok">✅ 正常</span></td>
+                    <td><span class="status unknown">未知(未提及)</span></td>
+                </tr>
+                <tr>
+                    <td>苹果 (iOS)</td>
+                    <td><span class="status fail">❌ 变失败</span></td>
+                    <td><span class="status ok">✅ 正常</span></td>
+                    <td><span class="status unknown">未知(未提及)</span></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="alert-box">
+            <h3>💡 核心结论与排查建议</h3>
+            <ul>
+                <li><strong>突变异常点：</strong>其他3个账号在“推送正式环境”后，<span class="highlight-text">支付宝小程序支付能力在所有系统（安卓、iOS）、所有环境（灰度和正式）中全部失效</span>。</li>
+                <li><strong>稳定性基准：</strong>无论什么账号、环境、系统，<strong>端内支付</strong>始终是正常的，说明底层核心支付服务没挂。</li>
+                <li><strong>排查方向 1：</strong>重点排查“推送正式”时的代码或配置改动，是否污染了<strong>支付宝小程序的支付参数（如 openid 获取、小程序鉴权配置等）</strong>。</li>
+                <li><strong>排查方向 2：</strong>为什么推送正式后，连“灰度环境”的小程序也挂了？说明灰度与正式环境可能<strong>共用了某个配置（比如网关、或者是支付宝开放平台里的同一个应用配置）</strong>。</li>
+                <li><strong>排查方向 3：</strong>对比 151 账号与其他 3 个账号的差异（例如 151 是否有白名单、旧版缓存、绑定了特殊角色）。</li>
+            </ul>
+        </div>
+    </div>
+</body>
+</html>
