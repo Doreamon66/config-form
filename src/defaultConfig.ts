@@ -476,7 +476,134 @@ const template4Sections: FormSection[] = [
   },
   {
     id: id(),
-    title: '试用模块（无改动）-平台产品新增支持复制现有线上配置',
+    title: '试用模块（无改动）-平台研发新增支持复制现有线上配置',
+    fields: [
+,
+    ],
+  },
+  {
+    id: id(),
+    title: '优惠券领取弹窗（无改动）-可复制现有线上配置',
+    fields: [
+,
+    ],
+  },
+];
+
+/* ===================== 模板5：新人专区配置优化 ===================== */
+const template5Sections: FormSection[] = [
+  {
+    id: id(),
+    title: '页面配置',
+    fields: [
+      { id: id(), label: '不符合人群弹窗', type: 'group', required: false, maxItems: 5, children: [
+          { id: id(), label: '跳转链接', type: 'input', required: false },
+          { id: id(), label: '按钮图', type: 'upload', required: false },
+      ] },
+      { id: id(), label: '导航栏', type: 'group', required: false, maxItems: 5, children: [
+          { id: id(), label: '规则', type: 'group', required: false, maxItems: 5, children: [
+              { id: id(), label: '图标', type: 'input', required: false, hint: '全局' },
+              { id: id(), label: '规则文案', type: 'input', required: false },
+          ] },
+          { id: id(), label: '奖品', type: 'group', required: false, maxItems: 5, children: [
+              { id: id(), label: '图标', type: 'input', required: false, hint: '全局' },
+              { id: id(), label: '跳转链接', type: 'input', required: false },
+          ] },
+      ] },
+      { id: id(), label: '功能介绍', type: 'group', required: false, maxItems: 5, children: [
+          { id: id(), label: '标题', type: 'input', required: false },
+          { id: id(), label: '背景图', type: 'upload', required: false },
+          { id: id(), label: '跳转链接', type: 'input', required: false },
+      ] },
+      { id: id(), label: '任务地图', type: 'group', required: false, maxItems: 5, children: [
+          { id: id(), label: '标题', type: 'input', required: false },
+          { id: id(), label: '背景图', type: 'upload', required: false },
+          { id: id(), label: '兜底图', type: 'upload', required: false },
+          { id: id(), label: '任务点列表', type: 'group', required: false, maxItems: 5, children: [
+              { id: id(), label: '任务点', type: 'group', required: false, maxItems: 5, children: [
+                  { id: id(), label: '任务点弹窗', type: 'group', required: false, maxItems: 5, children: [
+                      { id: id(), label: '背景图', type: 'upload', required: false },
+                      { id: id(), label: '跳转链接', type: 'input', required: false },
+                  ] },
+              ] },
+          ] },
+          { id: id(), label: '大礼包奖励', type: 'group', required: false, maxItems: 5, children: [
+              { id: id(), label: '未解锁', type: 'upload', required: false },
+              { id: id(), label: '已解锁', type: 'upload', required: false },
+              { id: id(), label: '可查看', type: 'upload', required: false },
+              { id: id(), label: '跳转链接', type: 'input', required: false },
+              { id: id(), label: '付费后是否全部点亮', type: 'switch', required: false, defaultChecked: false },
+          ] },
+      ] },
+      { id: id(), label: '大礼包奖品', type: 'group', required: false, maxItems: 5, children: [
+          { id: id(), label: '奖品列表', type: 'select', required: false, selectOptions: ['选项1', '选项2'] },
+      ] },
+      { id: id(), label: '支付模块', type: 'group', required: false, maxItems: 5, children: [
+          { id: id(), label: '背景图', type: 'upload', required: false },
+      ] },
+    ],
+  },
+  {
+    id: id(),
+    title: '支付组件（新增新人专属优惠价）',
+    fields: [
+      { id: id(), label: '策略配置', type: 'group', required: false, maxItems: 5, children: [
+          { id: id(), label: '支付活动标识', type: 'input', required: false },
+          { id: id(), label: '使用优惠券', type: 'switch', required: false, defaultChecked: false },
+          { id: id(), label: '是否积分抵扣', type: 'switch', required: false, defaultChecked: false },
+          { id: id(), label: '拦截账号', type: 'switch', required: false, defaultChecked: false },
+          { id: id(), label: '优惠券类型', type: 'select', required: false, selectOptions: ['选项1', '选项2'] },
+          { id: id(), label: '商品信息列表', type: 'group', required: false, maxItems: 5, children: [
+              { id: id(), label: '商品信息', type: 'input', required: false },
+              { id: id(), label: '售卖类型', type: 'select', required: true, selectOptions: ['手动开通'] },
+              { id: id(), label: '商品id', type: 'input', required: false },
+              { id: id(), label: '支付来源参数', type: 'input', required: false },
+          ] },
+      ] },
+      { id: id(), label: '页面配置', type: 'group', required: false, maxItems: 5, children: [
+          { id: id(), label: '商品配置', type: 'group', required: false, maxItems: 5, children: [
+              { id: id(), label: '会员类型', type: 'input', required: false },
+              { id: id(), label: '商品列表', type: 'group', required: false, maxItems: 5, children: [
+                  { id: id(), label: '商品id', type: 'input', required: false },
+                  { id: id(), label: '底部文案', type: 'input', required: false },
+                  { id: id(), label: '支付按钮角标', type: 'upload', required: false },
+              ] },
+          ] },
+      ] },
+    ],
+  },
+  {
+    id: id(),
+    title: '任务列表（功能点配置）',
+    fields: [
+      { id: id(), label: '任务列表', type: 'group', required: false, maxItems: 5, children: [
+          { id: id(), label: '任务id', type: 'input', required: false },
+          { id: id(), label: '端内功能体验', type: 'select', required: false, selectOptions: ['选项1', '选项2'] },
+          { id: id(), label: '跳转链接', type: 'input', required: false },
+          { id: id(), label: '任务名称', type: 'input', required: false },
+          { id: id(), label: '限制次数', type: 'input', required: false },
+          { id: id(), label: '任务完成自动发奖', type: 'switch', required: false, defaultChecked: false },
+          { id: id(), label: '任务奖励', type: 'group', required: false, maxItems: 5, children: [
+              { id: id(), label: '奖品id', type: 'input', required: false },
+              { id: id(), label: '奖励类型', type: 'select', required: false, selectOptions: ['选项1', '选项2'] },
+              { id: id(), label: '奖励名称', type: 'input', required: false },
+              { id: id(), label: '权益发放标识', type: 'input', required: false },
+              { id: id(), label: '积分使用来源', type: 'input', required: false },
+          ] },
+      ] },
+      { id: id(), label: '文案配置', type: 'group', required: false, maxItems: 5, children: [
+          { id: id(), label: '拉端中间页', type: 'input', required: false },
+          { id: id(), label: '最低客户端版本支持', type: 'input', required: false },
+          { id: id(), label: '功能最低版本', type: 'group', required: false, maxItems: 5, children: [
+              { id: id(), label: '功能类型', type: 'input', required: false },
+              { id: id(), label: '版本号', type: 'input', required: false },
+          ] },
+      ] },
+    ],
+  },
+  {
+    id: id(),
+    title: '试用模块（无改动）-平台研发新增支持复制现有线上配置',
     fields: [
 ,
     ],
@@ -517,6 +644,13 @@ export const presetTemplates: FormTemplate[] = [
     id: 'tpl_1783332571326',
     name: '新人专区配置梳理',
     sections: template4Sections,
+    createdAt: Date.now(),
+    updatedAt: Date.now(),
+  },
+  {
+    id: 'tpl_1783668004653',
+    name: '新人专区配置优化',
+    sections: template5Sections,
     createdAt: Date.now(),
     updatedAt: Date.now(),
   },

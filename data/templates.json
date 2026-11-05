@@ -1974,17 +1974,12 @@
                 "id": "f_1783335553420_74",
                 "label": "任务类型",
                 "type": "input",
-                "required": false
+                "required": false,
+                "hint": "点击"
               },
               {
                 "id": "f_1783335601571_76",
                 "label": "任务id",
-                "type": "input",
-                "required": false
-              },
-              {
-                "id": "f_1783335696640_78",
-                "label": "任务名称",
                 "type": "input",
                 "required": false
               },
@@ -1995,10 +1990,18 @@
                 "required": false
               },
               {
-                "id": "f_1783335718489_80",
-                "label": "交互功能",
+                "id": "f_1783335696640_78",
+                "label": "任务名称",
                 "type": "input",
-                "required": false
+                "required": false,
+                "hint": "分享到微博"
+              },
+              {
+                "id": "f_1789096620113_1",
+                "label": "任务描述",
+                "type": "input",
+                "required": false,
+                "hint": "完成后获得"
               },
               {
                 "id": "f_1783335764239_81",
@@ -2010,26 +2013,15 @@
                 "id": "f_1783335774672_82",
                 "label": "限制次数",
                 "type": "input",
-                "required": false
-              },
-              {
-                "id": "f_1783335812731_84",
-                "label": "任务完成自动发奖",
-                "type": "switch",
                 "required": false,
-                "defaultChecked": false
+                "hint": "1"
               },
               {
                 "id": "f_1783335804565_83",
                 "label": "任务库存",
                 "type": "input",
-                "required": false
-              },
-              {
-                "id": "f_1783335828193_85",
-                "label": "周期",
-                "type": "input",
-                "required": false
+                "required": false,
+                "hint": "与文案数相同"
               },
               {
                 "id": "f_1783335838926_86",
@@ -2051,13 +2043,15 @@
                     "selectOptions": [
                       "选项1",
                       "选项2"
-                    ]
+                    ],
+                    "hint": "抽奖次数"
                   },
                   {
                     "id": "f_1783335870034_89",
                     "label": "奖励名称",
                     "type": "input",
-                    "required": false
+                    "required": false,
+                    "hint": "+1抽奖"
                   },
                   {
                     "id": "f_1783335876297_90",
@@ -2068,6 +2062,12 @@
                   {
                     "id": "f_1783335886465_91",
                     "label": "抽奖",
+                    "type": "input",
+                    "required": false
+                  },
+                  {
+                    "id": "f_1789096814701_2",
+                    "label": "奖励数量",
                     "type": "input",
                     "required": false
                   }
@@ -2133,6 +2133,1591 @@
       }
     ],
     "createdAt": 1783332571326,
-    "updatedAt": 1783338341385
+    "updatedAt": 1789096819868
+  },
+  {
+    "id": "tpl_1783668004653",
+    "name": "新人专区配置优化",
+    "sections": [
+      {
+        "id": "preset_178",
+        "title": "页面配置",
+        "fields": [
+          {
+            "id": "preset_179",
+            "label": "不符合人群弹窗",
+            "type": "group",
+            "required": false,
+            "maxItems": 5,
+            "children": [
+              {
+                "id": "preset_182",
+                "label": "跳转链接",
+                "type": "input",
+                "required": false
+              },
+              {
+                "id": "preset_183",
+                "label": "按钮图",
+                "type": "upload",
+                "required": false
+              }
+            ]
+          },
+          {
+            "id": "preset_187",
+            "label": "导航栏",
+            "type": "group",
+            "required": false,
+            "maxItems": 5,
+            "children": [
+              {
+                "id": "preset_188",
+                "label": "规则",
+                "type": "group",
+                "required": false,
+                "maxItems": 5,
+                "children": [
+                  {
+                    "id": "preset_189",
+                    "label": "图标",
+                    "type": "input",
+                    "required": false,
+                    "hint": "全局"
+                  },
+                  {
+                    "id": "preset_192",
+                    "label": "规则文案",
+                    "type": "input",
+                    "required": false
+                  }
+                ]
+              },
+              {
+                "id": "preset_193",
+                "label": "奖品",
+                "type": "group",
+                "required": false,
+                "maxItems": 5,
+                "children": [
+                  {
+                    "id": "preset_194",
+                    "label": "图标",
+                    "type": "input",
+                    "required": false,
+                    "placeholder": "",
+                    "hint": "全局"
+                  },
+                  {
+                    "id": "preset_195",
+                    "label": "跳转链接",
+                    "type": "input",
+                    "required": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "preset_200",
+            "label": "功能介绍",
+            "type": "group",
+            "required": false,
+            "maxItems": 5,
+            "children": [
+              {
+                "id": "preset_201",
+                "label": "标题",
+                "type": "input",
+                "required": false
+              },
+              {
+                "id": "preset_202",
+                "label": "背景图",
+                "type": "upload",
+                "required": false
+              },
+              {
+                "id": "preset_203",
+                "label": "跳转链接",
+                "type": "input",
+                "required": false
+              }
+            ]
+          },
+          {
+            "id": "preset_204",
+            "label": "任务地图",
+            "type": "group",
+            "required": false,
+            "maxItems": 5,
+            "children": [
+              {
+                "id": "preset_205",
+                "label": "标题",
+                "type": "input",
+                "required": false
+              },
+              {
+                "id": "preset_206",
+                "label": "背景图",
+                "type": "upload",
+                "required": false
+              },
+              {
+                "id": "preset_207",
+                "label": "兜底图",
+                "type": "upload",
+                "required": false
+              },
+              {
+                "id": "preset_208",
+                "label": "任务点列表",
+                "type": "group",
+                "required": false,
+                "maxItems": 5,
+                "children": [
+                  {
+                    "id": "preset_209",
+                    "label": "任务点",
+                    "type": "group",
+                    "required": false,
+                    "maxItems": 5,
+                    "children": [
+                      {
+                        "id": "preset_211",
+                        "label": "任务点弹窗",
+                        "type": "group",
+                        "required": false,
+                        "maxItems": 5,
+                        "children": [
+                          {
+                            "id": "preset_214",
+                            "label": "背景图",
+                            "type": "upload",
+                            "required": false
+                          },
+                          {
+                            "id": "f_1783670346475_2",
+                            "label": "跳转链接",
+                            "type": "input",
+                            "required": false
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "preset_215",
+                "label": "大礼包奖励",
+                "type": "group",
+                "required": false,
+                "maxItems": 5,
+                "children": [
+                  {
+                    "id": "preset_216",
+                    "label": "未解锁",
+                    "type": "upload",
+                    "required": false
+                  },
+                  {
+                    "id": "preset_217",
+                    "label": "已解锁",
+                    "type": "upload",
+                    "required": false
+                  },
+                  {
+                    "id": "preset_218",
+                    "label": "可查看",
+                    "type": "upload",
+                    "required": false
+                  },
+                  {
+                    "id": "preset_219",
+                    "label": "跳转链接",
+                    "type": "input",
+                    "required": false
+                  },
+                  {
+                    "id": "preset_220",
+                    "label": "付费后是否全部点亮",
+                    "type": "switch",
+                    "required": false,
+                    "defaultChecked": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "preset_221",
+            "label": "大礼包奖品",
+            "type": "group",
+            "required": false,
+            "maxItems": 5,
+            "children": [
+              {
+                "id": "preset_222",
+                "label": "奖品列表",
+                "type": "select",
+                "required": false,
+                "selectOptions": [
+                  "选项1",
+                  "选项2"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "preset_223",
+            "label": "支付模块",
+            "type": "group",
+            "required": false,
+            "maxItems": 5,
+            "children": [
+              {
+                "id": "preset_226",
+                "label": "背景图",
+                "type": "upload",
+                "required": false
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "preset_227",
+        "title": "支付组件（新增新人专属优惠价）",
+        "fields": [
+          {
+            "id": "preset_228",
+            "label": "策略配置",
+            "type": "group",
+            "required": false,
+            "maxItems": 5,
+            "children": [
+              {
+                "id": "preset_229",
+                "label": "支付活动标识",
+                "type": "input",
+                "required": false
+              },
+              {
+                "id": "preset_231",
+                "label": "使用优惠券",
+                "type": "switch",
+                "required": false,
+                "defaultChecked": false
+              },
+              {
+                "id": "preset_232",
+                "label": "是否积分抵扣",
+                "type": "switch",
+                "required": false,
+                "defaultChecked": false
+              },
+              {
+                "id": "f_1783671940859_3",
+                "label": "拦截账号",
+                "type": "switch",
+                "required": false,
+                "defaultChecked": false
+              },
+              {
+                "id": "preset_233",
+                "label": "优惠券类型",
+                "type": "select",
+                "required": false,
+                "selectOptions": [
+                  "选项1",
+                  "选项2"
+                ]
+              },
+              {
+                "id": "preset_236",
+                "label": "商品信息列表",
+                "type": "group",
+                "required": false,
+                "maxItems": 5,
+                "children": [
+                  {
+                    "id": "preset_237",
+                    "label": "商品信息",
+                    "type": "input",
+                    "required": false
+                  },
+                  {
+                    "id": "f_1783672849100_4",
+                    "label": "售卖类型",
+                    "type": "select",
+                    "required": true,
+                    "selectOptions": [
+                      "手动开通"
+                    ]
+                  },
+                  {
+                    "id": "preset_239",
+                    "label": "商品id",
+                    "type": "input",
+                    "required": false
+                  },
+                  {
+                    "id": "preset_240",
+                    "label": "支付来源参数",
+                    "type": "input",
+                    "required": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "preset_245",
+            "label": "页面配置",
+            "type": "group",
+            "required": false,
+            "maxItems": 5,
+            "children": [
+              {
+                "id": "preset_246",
+                "label": "商品配置",
+                "type": "group",
+                "required": false,
+                "maxItems": 5,
+                "children": [
+                  {
+                    "id": "preset_247",
+                    "label": "会员类型",
+                    "type": "input",
+                    "required": false
+                  },
+                  {
+                    "id": "preset_251",
+                    "label": "商品列表",
+                    "type": "group",
+                    "required": false,
+                    "maxItems": 5,
+                    "children": [
+                      {
+                        "id": "preset_252",
+                        "label": "商品id",
+                        "type": "input",
+                        "required": false
+                      },
+                      {
+                        "id": "preset_255",
+                        "label": "底部文案",
+                        "type": "input",
+                        "required": false
+                      },
+                      {
+                        "id": "preset_256",
+                        "label": "支付按钮角标",
+                        "type": "upload",
+                        "required": false
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "preset_257",
+        "title": "任务列表（功能点配置）",
+        "fields": [
+          {
+            "id": "preset_258",
+            "label": "任务列表",
+            "type": "group",
+            "required": false,
+            "maxItems": 5,
+            "children": [
+              {
+                "id": "preset_260",
+                "label": "任务id",
+                "type": "input",
+                "required": false
+              },
+              {
+                "id": "f_1783676266853_7",
+                "label": "端内功能体验",
+                "type": "select",
+                "required": false,
+                "selectOptions": [
+                  "选项1",
+                  "选项2"
+                ]
+              },
+              {
+                "id": "preset_264",
+                "label": "跳转链接",
+                "type": "input",
+                "required": false
+              },
+              {
+                "id": "f_1783675267171_5",
+                "label": "任务名称",
+                "type": "input",
+                "required": false
+              },
+              {
+                "id": "preset_265",
+                "label": "限制次数",
+                "type": "input",
+                "required": false
+              },
+              {
+                "id": "preset_266",
+                "label": "任务完成自动发奖",
+                "type": "switch",
+                "required": false,
+                "defaultChecked": false
+              },
+              {
+                "id": "preset_269",
+                "label": "任务奖励",
+                "type": "group",
+                "required": false,
+                "maxItems": 5,
+                "children": [
+                  {
+                    "id": "preset_270",
+                    "label": "奖品id",
+                    "type": "input",
+                    "required": false
+                  },
+                  {
+                    "id": "preset_271",
+                    "label": "奖励类型",
+                    "type": "select",
+                    "required": false,
+                    "selectOptions": [
+                      "选项1",
+                      "选项2"
+                    ]
+                  },
+                  {
+                    "id": "preset_272",
+                    "label": "奖励名称",
+                    "type": "input",
+                    "required": false
+                  },
+                  {
+                    "id": "preset_273",
+                    "label": "权益发放标识",
+                    "type": "input",
+                    "required": false
+                  },
+                  {
+                    "id": "f_1783675623820_6",
+                    "label": "积分使用来源",
+                    "type": "input",
+                    "required": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "preset_275",
+            "label": "文案配置",
+            "type": "group",
+            "required": false,
+            "maxItems": 5,
+            "children": [
+              {
+                "id": "preset_276",
+                "label": "拉端中间页",
+                "type": "input",
+                "required": false
+              },
+              {
+                "id": "preset_277",
+                "label": "最低客户端版本支持",
+                "type": "input",
+                "required": false
+              },
+              {
+                "id": "preset_278",
+                "label": "功能最低版本",
+                "type": "group",
+                "required": false,
+                "maxItems": 5,
+                "children": [
+                  {
+                    "id": "preset_279",
+                    "label": "功能类型",
+                    "type": "input",
+                    "required": false
+                  },
+                  {
+                    "id": "preset_280",
+                    "label": "版本号",
+                    "type": "input",
+                    "required": false
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "preset_281",
+        "title": "试用模块（无改动）-平台研发新增支持复制现有线上配置",
+        "fields": []
+      },
+      {
+        "id": "preset_282",
+        "title": "优惠券领取弹窗（无改动）-可复制现有线上配置",
+        "fields": []
+      }
+    ],
+    "createdAt": 1783668004653,
+    "updatedAt": 1783676299403
+  },
+  {
+    "id": "tpl_1792051910234",
+    "name": "新人专区配置优化",
+    "sections": [
+      {
+        "id": "preset_283",
+        "title": "页面配置",
+        "fields": [
+          {
+            "id": "preset_284",
+            "label": "不符合人群弹窗",
+            "type": "group",
+            "required": false,
+            "maxItems": 5,
+            "children": [
+              {
+                "id": "preset_285",
+                "label": "跳转链接",
+                "type": "input",
+                "required": false
+              },
+              {
+                "id": "preset_286",
+                "label": "按钮图",
+                "type": "upload",
+                "required": false
+              }
+            ]
+          },
+          {
+            "id": "preset_287",
+            "label": "导航栏",
+            "type": "group",
+            "required": false,
+            "maxItems": 5,
+            "children": [
+              {
+                "id": "preset_288",
+                "label": "规则",
+                "type": "group",
+                "required": false,
+                "maxItems": 5,
+                "children": [
+                  {
+                    "id": "preset_289",
+                    "label": "图标",
+                    "type": "input",
+                    "required": false,
+                    "hint": "全局"
+                  },
+                  {
+                    "id": "preset_290",
+                    "label": "规则文案",
+                    "type": "input",
+                    "required": false
+                  }
+                ]
+              },
+              {
+                "id": "preset_291",
+                "label": "奖品",
+                "type": "group",
+                "required": false,
+                "maxItems": 5,
+                "children": [
+                  {
+                    "id": "preset_292",
+                    "label": "图标",
+                    "type": "input",
+                    "required": false,
+                    "hint": "全局"
+                  },
+                  {
+                    "id": "preset_293",
+                    "label": "跳转链接",
+                    "type": "input",
+                    "required": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "preset_294",
+            "label": "功能介绍",
+            "type": "group",
+            "required": false,
+            "maxItems": 5,
+            "children": [
+              {
+                "id": "preset_295",
+                "label": "标题",
+                "type": "input",
+                "required": false
+              },
+              {
+                "id": "preset_296",
+                "label": "背景图",
+                "type": "upload",
+                "required": false
+              },
+              {
+                "id": "preset_297",
+                "label": "跳转链接",
+                "type": "input",
+                "required": false
+              }
+            ]
+          },
+          {
+            "id": "preset_298",
+            "label": "任务地图",
+            "type": "group",
+            "required": false,
+            "maxItems": 5,
+            "children": [
+              {
+                "id": "preset_299",
+                "label": "标题",
+                "type": "input",
+                "required": false
+              },
+              {
+                "id": "preset_300",
+                "label": "背景图",
+                "type": "upload",
+                "required": false
+              },
+              {
+                "id": "preset_301",
+                "label": "兜底图",
+                "type": "upload",
+                "required": false
+              },
+              {
+                "id": "preset_302",
+                "label": "任务点列表",
+                "type": "group",
+                "required": false,
+                "maxItems": 5,
+                "children": [
+                  {
+                    "id": "preset_303",
+                    "label": "任务点",
+                    "type": "group",
+                    "required": false,
+                    "maxItems": 5,
+                    "children": [
+                      {
+                        "id": "preset_304",
+                        "label": "任务点弹窗",
+                        "type": "group",
+                        "required": false,
+                        "maxItems": 5,
+                        "children": [
+                          {
+                            "id": "preset_305",
+                            "label": "背景图",
+                            "type": "upload",
+                            "required": false
+                          },
+                          {
+                            "id": "preset_306",
+                            "label": "跳转链接",
+                            "type": "input",
+                            "required": false
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "preset_307",
+                "label": "大礼包奖励",
+                "type": "group",
+                "required": false,
+                "maxItems": 5,
+                "children": [
+                  {
+                    "id": "preset_308",
+                    "label": "未解锁",
+                    "type": "upload",
+                    "required": false
+                  },
+                  {
+                    "id": "preset_309",
+                    "label": "已解锁",
+                    "type": "upload",
+                    "required": false
+                  },
+                  {
+                    "id": "preset_310",
+                    "label": "可查看",
+                    "type": "upload",
+                    "required": false
+                  },
+                  {
+                    "id": "preset_311",
+                    "label": "跳转链接",
+                    "type": "input",
+                    "required": false
+                  },
+                  {
+                    "id": "preset_312",
+                    "label": "付费后是否全部点亮",
+                    "type": "switch",
+                    "required": false,
+                    "defaultChecked": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "preset_313",
+            "label": "大礼包奖品",
+            "type": "group",
+            "required": false,
+            "maxItems": 5,
+            "children": [
+              {
+                "id": "preset_314",
+                "label": "奖品列表",
+                "type": "select",
+                "required": false,
+                "selectOptions": [
+                  "选项1",
+                  "选项2"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "preset_315",
+            "label": "支付模块",
+            "type": "group",
+            "required": false,
+            "maxItems": 5,
+            "children": [
+              {
+                "id": "preset_316",
+                "label": "背景图",
+                "type": "upload",
+                "required": false
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "preset_317",
+        "title": "支付组件（新增新人专属优惠价）",
+        "fields": [
+          {
+            "id": "preset_318",
+            "label": "策略配置",
+            "type": "group",
+            "required": false,
+            "maxItems": 5,
+            "children": [
+              {
+                "id": "preset_319",
+                "label": "支付活动标识",
+                "type": "input",
+                "required": false
+              },
+              {
+                "id": "preset_320",
+                "label": "使用优惠券",
+                "type": "switch",
+                "required": false,
+                "defaultChecked": false
+              },
+              {
+                "id": "preset_321",
+                "label": "是否积分抵扣",
+                "type": "switch",
+                "required": false,
+                "defaultChecked": false
+              },
+              {
+                "id": "preset_322",
+                "label": "拦截账号",
+                "type": "switch",
+                "required": false,
+                "defaultChecked": false
+              },
+              {
+                "id": "preset_323",
+                "label": "优惠券类型",
+                "type": "select",
+                "required": false,
+                "selectOptions": [
+                  "选项1",
+                  "选项2"
+                ]
+              },
+              {
+                "id": "preset_324",
+                "label": "商品信息列表",
+                "type": "group",
+                "required": false,
+                "maxItems": 5,
+                "children": [
+                  {
+                    "id": "preset_325",
+                    "label": "商品信息",
+                    "type": "input",
+                    "required": false
+                  },
+                  {
+                    "id": "preset_326",
+                    "label": "售卖类型",
+                    "type": "select",
+                    "required": true,
+                    "selectOptions": [
+                      "手动开通"
+                    ]
+                  },
+                  {
+                    "id": "preset_327",
+                    "label": "商品id",
+                    "type": "input",
+                    "required": false
+                  },
+                  {
+                    "id": "preset_328",
+                    "label": "支付来源参数",
+                    "type": "input",
+                    "required": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "preset_329",
+            "label": "页面配置",
+            "type": "group",
+            "required": false,
+            "maxItems": 5,
+            "children": [
+              {
+                "id": "preset_330",
+                "label": "商品配置",
+                "type": "group",
+                "required": false,
+                "maxItems": 5,
+                "children": [
+                  {
+                    "id": "preset_331",
+                    "label": "会员类型",
+                    "type": "input",
+                    "required": false
+                  },
+                  {
+                    "id": "preset_332",
+                    "label": "商品列表",
+                    "type": "group",
+                    "required": false,
+                    "maxItems": 5,
+                    "children": [
+                      {
+                        "id": "preset_333",
+                        "label": "商品id",
+                        "type": "input",
+                        "required": false
+                      },
+                      {
+                        "id": "preset_334",
+                        "label": "底部文案",
+                        "type": "input",
+                        "required": false
+                      },
+                      {
+                        "id": "preset_335",
+                        "label": "支付按钮角标",
+                        "type": "upload",
+                        "required": false
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "preset_336",
+        "title": "任务列表（功能点配置）",
+        "fields": [
+          {
+            "id": "preset_337",
+            "label": "任务列表",
+            "type": "group",
+            "required": false,
+            "maxItems": 5,
+            "children": [
+              {
+                "id": "preset_338",
+                "label": "任务id",
+                "type": "input",
+                "required": false
+              },
+              {
+                "id": "preset_339",
+                "label": "端内功能体验",
+                "type": "select",
+                "required": false,
+                "selectOptions": [
+                  "选项1",
+                  "选项2"
+                ]
+              },
+              {
+                "id": "preset_340",
+                "label": "跳转链接",
+                "type": "input",
+                "required": false
+              },
+              {
+                "id": "preset_341",
+                "label": "任务名称",
+                "type": "input",
+                "required": false
+              },
+              {
+                "id": "preset_342",
+                "label": "限制次数",
+                "type": "input",
+                "required": false
+              },
+              {
+                "id": "preset_343",
+                "label": "任务完成自动发奖",
+                "type": "switch",
+                "required": false,
+                "defaultChecked": false
+              },
+              {
+                "id": "preset_344",
+                "label": "任务奖励",
+                "type": "group",
+                "required": false,
+                "maxItems": 5,
+                "children": [
+                  {
+                    "id": "preset_345",
+                    "label": "奖品id",
+                    "type": "input",
+                    "required": false
+                  },
+                  {
+                    "id": "preset_346",
+                    "label": "奖励类型",
+                    "type": "select",
+                    "required": false,
+                    "selectOptions": [
+                      "选项1",
+                      "选项2"
+                    ]
+                  },
+                  {
+                    "id": "preset_347",
+                    "label": "奖励名称",
+                    "type": "input",
+                    "required": false
+                  },
+                  {
+                    "id": "preset_348",
+                    "label": "权益发放标识",
+                    "type": "input",
+                    "required": false
+                  },
+                  {
+                    "id": "preset_349",
+                    "label": "积分使用来源",
+                    "type": "input",
+                    "required": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "preset_350",
+            "label": "文案配置",
+            "type": "group",
+            "required": false,
+            "maxItems": 5,
+            "children": [
+              {
+                "id": "preset_351",
+                "label": "拉端中间页",
+                "type": "input",
+                "required": false
+              },
+              {
+                "id": "preset_352",
+                "label": "最低客户端版本支持",
+                "type": "input",
+                "required": false
+              },
+              {
+                "id": "preset_353",
+                "label": "功能最低版本",
+                "type": "group",
+                "required": false,
+                "maxItems": 5,
+                "children": [
+                  {
+                    "id": "preset_354",
+                    "label": "功能类型",
+                    "type": "input",
+                    "required": false
+                  },
+                  {
+                    "id": "preset_355",
+                    "label": "版本号",
+                    "type": "input",
+                    "required": false
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "preset_356",
+        "title": "试用模块（无改动）-平台研发新增支持复制现有线上配置",
+        "fields": [
+          null
+        ]
+      },
+      {
+        "id": "preset_357",
+        "title": "优惠券领取弹窗（无改动）-可复制现有线上配置",
+        "fields": [
+          null
+        ]
+      }
+    ],
+    "createdAt": 1792051910235,
+    "updatedAt": 1792051910235
+  },
+  {
+    "id": "tpl_1792052062281",
+    "name": "惊喜弹窗",
+    "sections": [
+      {
+        "id": "f_1792052063489_1",
+        "title": "惊喜弹窗",
+        "fields": [
+          {
+            "id": "f_1792052094728_2",
+            "label": "背景图",
+            "type": "upload",
+            "required": false
+          },
+          {
+            "id": "f_1792052154595_7",
+            "label": "奖品展示",
+            "type": "group",
+            "required": false,
+            "children": [
+              {
+                "id": "f_1792052182467_10",
+                "label": "奖品图标",
+                "type": "upload",
+                "required": false
+              },
+              {
+                "id": "f_1792052170743_9",
+                "label": "奖品名称",
+                "type": "input",
+                "required": false
+              }
+            ],
+            "maxItems": 5
+          }
+        ]
+      },
+      {
+        "id": "f_1792052472859_19",
+        "title": "策略配置",
+        "fields": [
+          {
+            "id": "f_1792056100056_49",
+            "label": "是否启用",
+            "type": "switch",
+            "required": false,
+            "defaultChecked": false
+          },
+          {
+            "id": "f_1792052611832_25",
+            "label": "活动周期",
+            "type": "dateRange",
+            "required": false
+          },
+          {
+            "id": "f_1792379302481_8",
+            "label": "周期循环",
+            "type": "select",
+            "required": false,
+            "selectOptions": [
+              "选项1",
+              "选项2"
+            ]
+          },
+          {
+            "id": "f_1792052627537_26",
+            "label": "当天可参与时间",
+            "type": "dateRange",
+            "required": false
+          },
+          {
+            "id": "f_1792052646514_27",
+            "label": "用户每日限额",
+            "type": "input",
+            "required": false
+          },
+          {
+            "id": "f_1792052661739_28",
+            "label": "用户每月限额",
+            "type": "input",
+            "required": false
+          },
+          {
+            "id": "f_1792052719326_29",
+            "label": "必中通道",
+            "type": "group",
+            "required": false,
+            "children": [
+              {
+                "id": "f_1792052719326_30",
+                "label": "每日库存",
+                "type": "input",
+                "required": false
+              },
+              {
+                "id": "f_1792379119122_1",
+                "label": "必中人群1",
+                "type": "group",
+                "required": false,
+                "children": [
+                  {
+                    "id": "f_1792379140835_3",
+                    "label": "人群",
+                    "type": "select",
+                    "required": false,
+                    "selectOptions": [
+                      "选项1",
+                      "选项2"
+                    ],
+                    "hint": "支持多选（新用户、回归用户）"
+                  },
+                  {
+                    "id": "f_1792379119122_2",
+                    "label": "人群对应提示文案",
+                    "type": "input",
+                    "required": false,
+                    "placeholder": "初次见面，送你一份专属惊喜"
+                  }
+                ],
+                "maxItems": 5
+              },
+              {
+                "id": "f_1792379209276_4",
+                "label": "必中行为1",
+                "type": "group",
+                "required": false,
+                "children": [
+                  {
+                    "id": "f_1792379263554_6",
+                    "label": "行为",
+                    "type": "select",
+                    "required": false,
+                    "selectOptions": [
+                      "选项1",
+                      "选项2"
+                    ],
+                    "hint": "支持多选（连续访问、累计完成任务、累计签到）"
+                  },
+                  {
+                    "id": "f_1792379209276_5",
+                    "label": "行为对应提示文案",
+                    "type": "input",
+                    "required": false
+                  }
+                ],
+                "maxItems": 5
+              }
+            ],
+            "maxItems": 5
+          },
+          {
+            "id": "f_1792052929801_33",
+            "label": "概率通道",
+            "type": "group",
+            "required": false,
+            "children": [
+              {
+                "id": "f_1792052929801_34",
+                "label": "每日库存",
+                "type": "input",
+                "required": false
+              },
+              {
+                "id": "f_1792053069202_38",
+                "label": "基础命中概率",
+                "type": "input",
+                "required": false
+              },
+              {
+                "id": "f_1792053248806_43",
+                "label": "触发行为",
+                "type": "select",
+                "required": false,
+                "selectOptions": [
+                  "选项1",
+                  "选项2"
+                ],
+                "hint": "可多选（签到，做任务）"
+              },
+              {
+                "id": "f_1792052974316_35",
+                "label": "时段场次1",
+                "type": "group",
+                "required": false,
+                "children": [
+                  {
+                    "id": "f_1792053016506_37",
+                    "label": "时段1",
+                    "type": "dateRange",
+                    "required": false
+                  },
+                  {
+                    "id": "f_1792052974316_36",
+                    "label": "限额库存占比",
+                    "type": "input",
+                    "required": false
+                  }
+                ],
+                "maxItems": 4
+              },
+              {
+                "id": "f_1792053141986_39",
+                "label": "时段场次2",
+                "type": "group",
+                "required": false,
+                "children": [
+                  {
+                    "id": "f_1792053155299_41",
+                    "label": "时段2",
+                    "type": "dateRange",
+                    "required": false
+                  },
+                  {
+                    "id": "f_1792053141986_40",
+                    "label": "限额库存占比",
+                    "type": "input",
+                    "required": false
+                  }
+                ],
+                "maxItems": 5
+              },
+              {
+                "id": "f_1792053408023_44",
+                "label": "概率衰减参数",
+                "type": "group",
+                "required": false,
+                "children": [
+                  {
+                    "id": "f_1792053408023_45",
+                    "label": "时段限额库存消耗0%~40%",
+                    "type": "input",
+                    "required": false,
+                    "placeholder": "1"
+                  },
+                  {
+                    "id": "f_1792053849974_46",
+                    "label": "时段限额库存消耗41%~60%",
+                    "type": "input",
+                    "required": false,
+                    "placeholder": "0.8"
+                  },
+                  {
+                    "id": "f_1792053884081_47",
+                    "label": "时段限额库存消耗61%~80%",
+                    "type": "input",
+                    "required": false,
+                    "placeholder": "0.5"
+                  },
+                  {
+                    "id": "f_1792053898166_48",
+                    "label": "时段限额库存消耗81%~100%",
+                    "type": "input",
+                    "required": false,
+                    "placeholder": "0.2"
+                  }
+                ],
+                "maxItems": 4
+              }
+            ],
+            "maxItems": 5
+          }
+        ]
+      }
+    ],
+    "createdAt": 1792052062281,
+    "updatedAt": 1793848754052
+  },
+  {
+    "id": "tpl_1792387181179",
+    "name": "新人专区配置梳理",
+    "sections": [
+      {
+        "id": "preset_257",
+        "title": "任务列表（功能点配置）",
+        "fields": [
+          {
+            "id": "preset_258",
+            "label": "任务列表Tab1",
+            "type": "group",
+            "required": false,
+            "maxItems": 5,
+            "children": [
+              {
+                "id": "preset_259",
+                "label": "任务类型",
+                "type": "input",
+                "required": false,
+                "placeholder": "累计任务"
+              },
+              {
+                "id": "preset_260",
+                "label": "任务id",
+                "type": "input",
+                "required": false
+              },
+              {
+                "id": "preset_261",
+                "label": "任务名称",
+                "type": "input",
+                "required": false
+              },
+              {
+                "id": "preset_262",
+                "label": "任务图标",
+                "type": "upload",
+                "required": false
+              },
+              {
+                "id": "preset_265",
+                "label": "限制次数",
+                "type": "input",
+                "required": false
+              },
+              {
+                "id": "preset_267",
+                "label": "任务库存",
+                "type": "input",
+                "required": false
+              },
+              {
+                "id": "preset_268",
+                "label": "周期",
+                "type": "input",
+                "required": false
+              },
+              {
+                "id": "f_1792387669060_10",
+                "label": "累计任务配置",
+                "type": "group",
+                "required": false,
+                "children": [
+                  {
+                    "id": "f_1792387732393_12",
+                    "label": "任务累计类型",
+                    "type": "select",
+                    "required": false,
+                    "selectOptions": [
+                      "选项1",
+                      "选项2"
+                    ],
+                    "hint": "消费、任务、签到"
+                  },
+                  {
+                    "id": "f_1792387762606_13",
+                    "label": "任务累计方式",
+                    "type": "select",
+                    "required": false,
+                    "selectOptions": [
+                      "选项1",
+                      "选项2"
+                    ],
+                    "hint": "（累计/单笔消费），（累计/连续天数），（任务个/次数）"
+                  },
+                  {
+                    "id": "f_1792388311660_26",
+                    "label": "消费类型-去完成",
+                    "type": "group",
+                    "required": false,
+                    "children": [
+                      {
+                        "id": "f_1792388311660_27",
+                        "label": "按钮跳转链接",
+                        "type": "input",
+                        "required": false,
+                        "placeholder": "",
+                        "hint": "收银台"
+                      }
+                    ],
+                    "maxItems": 5
+                  },
+                  {
+                    "id": "f_1792387969532_18",
+                    "label": "周期循环配置",
+                    "type": "group",
+                    "required": false,
+                    "children": [
+                      {
+                        "id": "f_1792387969532_19",
+                        "label": "任务刷新方式",
+                        "type": "input",
+                        "required": false
+                      }
+                    ],
+                    "maxItems": 5
+                  }
+                ],
+                "maxItems": 5
+              },
+              {
+                "id": "f_1792387396851_1",
+                "label": "阶梯奖励列表",
+                "type": "group",
+                "required": false,
+                "children": [
+                  {
+                    "id": "f_1792387443165_3",
+                    "label": "阶梯奖励1",
+                    "type": "group",
+                    "required": false,
+                    "children": [
+                      {
+                        "id": "f_1792387443165_4",
+                        "label": "奖品id",
+                        "type": "input",
+                        "required": false
+                      },
+                      {
+                        "id": "f_1792387466364_5",
+                        "label": "奖品类型",
+                        "type": "select",
+                        "required": false,
+                        "selectOptions": [
+                          "选项1",
+                          "选项2"
+                        ]
+                      },
+                      {
+                        "id": "f_1792387475581_6",
+                        "label": "奖品名称",
+                        "type": "input",
+                        "required": false
+                      },
+                      {
+                        "id": "f_1792387487724_7",
+                        "label": "权益发放标识",
+                        "type": "input",
+                        "required": false
+                      }
+                    ],
+                    "maxItems": 5
+                  },
+                  {
+                    "id": "f_1792387503835_8",
+                    "label": "阶梯奖励2",
+                    "type": "group",
+                    "required": false,
+                    "children": [
+                      {
+                        "id": "f_1792387503835_9",
+                        "label": "奖品id",
+                        "type": "input",
+                        "required": false
+                      }
+                    ],
+                    "maxItems": 5
+                  }
+                ],
+                "maxItems": 5
+              },
+              {
+                "id": "f_1792388007836_20",
+                "label": "奖品展示",
+                "type": "group",
+                "required": false,
+                "children": [
+                  {
+                    "id": "f_1792388025125_22",
+                    "label": "奖品图-未达到",
+                    "type": "upload",
+                    "required": false
+                  },
+                  {
+                    "id": "f_1792388036216_23",
+                    "label": "奖品图-已到达",
+                    "type": "upload",
+                    "required": false
+                  },
+                  {
+                    "id": "f_1792388061492_24",
+                    "label": "奖品角标文本",
+                    "type": "input",
+                    "required": false
+                  },
+                  {
+                    "id": "f_1792388079058_25",
+                    "label": "阶梯利益点文案",
+                    "type": "input",
+                    "required": false
+                  }
+                ],
+                "maxItems": 5
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "createdAt": 1792387181179,
+    "updatedAt": 1792393216829
   }
 ]

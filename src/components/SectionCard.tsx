@@ -626,7 +626,7 @@ export default function SectionCard({
       </div>
 
       <div className="section-fields">
-        {section.fields.map((field, idx) => (
+        {section.fields.filter(Boolean).map((field, idx, arr) => (
           <FieldRow
             key={field.id}
             field={field}
@@ -636,7 +636,7 @@ export default function SectionCard({
             onMoveUp={() => moveField(idx, -1)}
             onMoveDown={() => moveField(idx, 1)}
             isFirst={idx === 0}
-            isLast={idx === section.fields.length - 1}
+            isLast={idx === arr.length - 1}
             autoEditLabel={field.id === autoEditFieldId}
             onLabelAutoEditEnd={() => setAutoEditFieldId(null)}
             moveSectionMenuItems={getFieldMoveMenuItems(field.id)}

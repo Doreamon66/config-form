@@ -29,6 +29,7 @@ function countFields(tpl: FormTemplate): number {
   let count = 0;
   const walk = (fields: FormTemplate['sections'][0]['fields']) => {
     for (const f of fields) {
+      if (!f) continue;
       count++;
       if (f.children) walk(f.children);
     }
